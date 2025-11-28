@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ChurroBites — Brosur Produk</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="brand" href="#home" aria-label="ChurroBites">
+        <span class="brand-mark">CB</span>
+        <span class="brand-name">ChurroBites</span>
+      </a>
+
+      <button id="menuToggle" class="menu-toggle" aria-expanded="false" aria-label="Toggle menu">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#layanan">Layanan</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+        <li><button id="btnQris" class="nav-btn" aria-haspopup="dialog">QRIS</button></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="hero-card">
+        <div class="eyebrow">Best Seller</div>
+        <h1 class="hero-title">Churros Crispy & Fresh</h1>
+        <p class="hero-sub">Cemilan manis yang pas untuk teman nongkrong dan hadiah kecil yang menyenangkan.</p>
+
+        <div class="hero-meta">
+          <div>
+            <div class="label">Harga</div>
+            <div class="price">Rp 7.000 / Box</div>
+          </div>
+
+          <div class="actions">
+            <button id="openPesan" class="btn primary">Pesan</button>
+            <a class="btn ghost" href="https://wa.me/6281290030340" target="_blank" rel="noopener">Hubungi via WhatsApp</a>
+          </div>
+        </div>
+
+        <ul class="features">
+          <li>Terbuat dari bahan segar</li>
+          <li>Diolah setiap hari</li>
+          <li>Packing rapi & higienis</li>
+        </ul>
+      </div>
+
+      <figure class="hero-image-wrap" aria-hidden="true">
+        <!-- ganti src sesuai file kamu -->
+        <img src="PACKAGING.jpg" alt="Foto Churros" class="hero-image">
+      </figure>
+    </section>
+
+    <!-- TENTANG -->
+    <section id="tentang" class="section">
+      <div class="card">
+        <h2>Tentang Kami</h2>
+        <p>Kami menjual churros fresh yang renyah di luar dan lembut di dalam. Cocok untuk cemilan harian, acara sekolah, dan hadiah ulang tahun.</p>
+      </div>
+    </section>
+
+    <!-- LAYANAN -->
+    <section id="layanan" class="section">
+      <div class="card">
+        <h2>Layanan</h2>
+        <p>Pesan per box atau pesan untuk event (catering kecil). Contact kami untuk request jumlah besar.</p>
+      </div>
+    </section>
+
+    <!-- PRODUK (contoh single card) -->
+    <section aria-label="Produk" class="section">
+      <div class="product-grid">
+        <article class="product">
+          <img src="churros-caseros.jpg" alt="Churros product" class="product-img">
+          <div class="product-body">
+            <h3>Churros Original</h3>
+            <div class="muted">1 Box</div>
+            <div class="product-price">Rp 7.000</div>
+            <p class="product-desc">Crispy, manis secukupnya, cocok untuk semua usia.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- KONTAK / FOOTER -->
+    <section id="kontak" class="section footer-section">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-small">ChurroBites</div>
+          <div class="muted">Tel: 0812-9003-0340</div>
+        </div>
+
+        <div class="footer-actions">
+          <a class="btn primary" href="https://wa.me/6281290030340" target="_blank" rel="noopener">Pesan via WhatsApp</a>
+          
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- QRIS POPUP -->
+  <div id="popupQris" class="popup" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="popup-content">
+      <button class="popup-close" data-target="popupQris" aria-label="Tutup QRIS">✕</button>
+      <h3>Scan QRIS</h3>
+      <p class="muted">Scan untuk pembayaran</p>
+      <img src="QR.jpg" alt="QRIS code" class="qris-img">
+      <div class="popup-foot">
+        <button class="btn primary close-btn" data-target="popupQris">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PESAN MODAL -->
+  <div id="pesanModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" id="closeModal" aria-label="Tutup pemesanan">✕</button>
+      <h2>Pemesanan</h2>
+
+      <div class="order">
+        <div class="qty-row">
+          <button id="minus" class="qty-btn" aria-label="Kurangi">−</button>
+          <span id="qty" class="qty">1</span>
+          <button id="plus" class="qty-btn" aria-label="Tambah">+</button>
+        </div>
+
+        <div class="total-row">
+          <div>Harga / Box</div>
+          <div class="price">Rp <span id="price">7000</span></div>
+        </div>
+
+        <div class="total-row">
+          <div>Total</div>
+          <div class="price">Rp <b id="total">7.000</b></div>
+        </div>
+
+        <textarea id="notes" class="notes" placeholder="Ketik nama & kelas (opsional)"></textarea>
+        <button id="sendWA" class="btn primary">Kirim ke WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
